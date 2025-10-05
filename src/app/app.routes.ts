@@ -28,5 +28,6 @@ export const routes: Routes = [
     {path:'getreport/:id',component:GetReportComponent},
     {path:'myresult',component:FacultyStudentsComponent},
     {path:'reportlist',component:ReportListComponent},
-    {path:'editreport/:id',component:UpdateReportComponent}
+    {path:'editreport/:id',component:UpdateReportComponent},
+    {path:"/",component:LoginComponent}
 ];
