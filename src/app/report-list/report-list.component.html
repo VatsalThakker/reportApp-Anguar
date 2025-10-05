@@ -1,0 +1,42 @@
+<app-navbar></app-navbar>
+<h2>📋 Report List</h2>
+
+<table class="styled-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Student</th>
+      <th>Faculty</th>
+      <th>Subject</th>
+      <th>Discipline</th>
+      <th>Regularity</th>
+      <th>Communication</th>
+      <th>Test</th>
+      <th>Total</th>
+      <th>Percent</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let r of reports; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ r.student_id?.firstName }} {{ r.student_id?.lastName }}</td>
+      <td>{{ r.faculty_id?.firstName }} {{ r.faculty_id?.lastName }}</td>
+      <td>{{ r.subject }}</td>
+      <td>{{ r.discipline }}</td>
+      <td>{{ r.regularity }}</td>
+      <td>{{ r.communication }}</td>
+      <td>{{ r.test }}</td>
+      <td>{{ r.total || '-' }}</td>
+      <td>{{ r.per || '-' }}%</td>
+      <td>{{ r.sstatus || '-' }}</td>
+      <td>
+        <button (click)="editReport(r._id)">✏️ Edit</button>
+        <button (click)="deleteReport(r._id)">🗑️ Delete</button>
+        <button (click)="viewReport(r._id)">🔍 View</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

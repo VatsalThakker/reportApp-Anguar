@@ -1,0 +1,30 @@
+<div class="lux-login-container">
+    <div class="lux-glass-card">
+      <h1 class="lux-title">Welcome to <span>Test Killer</span></h1>
+  
+      <form [formGroup]="loginForm" (ngSubmit)="login()" class="lux-form">
+        <div class="lux-form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="Enter email" />
+          <small *ngIf="loginForm.controls.email.touched && loginForm.controls.email.hasError('required')" class="lux-error">
+            * Email is required
+          </small>
+        </div>
+  
+        <div class="lux-form-group">
+          <label>Password</label>
+          <input type="password" formControlName="password" placeholder="Enter password" />
+          <small *ngIf="loginForm.controls.password.touched && loginForm.controls.password.hasError('required')" class="lux-error">
+            * Password is required
+          </small>
+        </div>
+  
+        <button type="submit" [disabled]="!loginForm.valid" class="lux-button">{{ loginText }}</button>
+  
+        <p class="lux-footer">
+          New here? <a routerLink="/signup">Create an account</a>
+        </p>
+      </form>
+    </div>
+  </div>
+  

@@ -1,0 +1,31 @@
+<app-navbar></app-navbar>
+<h2>📋 Add Student Report</h2>
+
+<form [formGroup]="reportForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label>Subject:</label>
+    <input type="text" formControlName="subject" placeholder="Enter subject name" />
+  </div>
+
+  <div class="form-group">
+    <label>Discipline (0-5):</label>
+    <input type="number" formControlName="discipline" min="0" max="5" />
+  </div>
+
+  <div class="form-group">
+    <label>Regularity (0-5):</label>
+    <input type="number" formControlName="regularity" min="0" max="5" />
+  </div>
+
+  <div class="form-group">
+    <label>Communication (0-5):</label>
+    <input type="number" formControlName="communication" min="0" max="5" />
+  </div>
+
+  <div class="form-group">
+    <label>Test (0-5):</label>
+    <input type="number" formControlName="test" min="0" max="5" />
+  </div>
+
+  <button type="submit" [disabled]="reportForm.invalid">✅ Submit Report</button>
+</form>

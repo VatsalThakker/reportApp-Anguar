@@ -1,0 +1,31 @@
+<app-navbar></app-navbar>
+<h2>✏️ Update Report</h2>
+
+<form [formGroup]="reportForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Subject:</label>
+    <input type="text" formControlName="subject" />
+  </div>
+
+  <div>
+    <label>Discipline:</label>
+    <input type="number" formControlName="discipline" min="0" max="5" />
+  </div>
+
+  <div>
+    <label>Regularity:</label>
+    <input type="number" formControlName="regularity" min="0" max="5" />
+  </div>
+
+  <div>
+    <label>Communication:</label>
+    <input type="number" formControlName="communication" min="0" max="5" />
+  </div>
+
+  <div>
+    <label>Test:</label>
+    <input type="number" formControlName="test" min="0" max="5" />
+  </div>
+
+  <button type="submit" [disabled]="reportForm.invalid">✅ Update Report</button>
+</form>

@@ -1,0 +1,54 @@
+<app-navbar></app-navbar>
+<div *ngIf="student" class="student-container">
+  <h2>Student Details</h2>
+  <div class="student-info">
+    <img *ngIf="student.profilePicUrl" [src]="student.profilePicUrl" alt="Profile Picture" class="profile-pic" />
+    <p><strong>Name:</strong> {{ student.firstName }} {{ student.lastName }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Gender:</strong> {{ student.gender }}</p>
+    <p><strong>Branch:</strong> {{ student.branch }}</p>
+    <p><strong>Batch:</strong> {{ student.batch }}</p>
+    <p><strong>College:</strong> {{ student.collegeName }}</p>
+    <p><strong>Contact:</strong> {{ student.contactNo }}</p>
+  </div>
+
+  <h3>Reports</h3>
+  <table class="report-table" *ngIf="reports.length > 0">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Faculty Name</th>
+        <th>Discipline</th>
+        <th>Regularity</th>
+        <th>Communication</th>
+        <th>Test</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Status</th>
+        <th>Action</th> <!-- ✅ Column header for button -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let report of reports">
+        <td>{{ report.subject }}</td>
+        <td>{{ report?.faculty_id?.firstName }} {{ report?.faculty_id?.lastName }} </td>
+        <td>{{ report.discipline }}</td>
+        <td>{{ report.regularity }}</td>
+        <td>{{ report.communication }}</td>
+        <td>{{ report.test }}</td>
+        <td>{{ report.total }}</td>
+        <td>{{ report.per }}%</td>
+        <td>{{ report.sstatus }}</td>
+        <td>
+          <button (click)="viewReportDetails(report._id)">Details</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="reports.length === 0">No reports found for this student.</p>
+</div>
+
+<div *ngIf="!student">
+  <p>Loading student data...</p>
+</div>

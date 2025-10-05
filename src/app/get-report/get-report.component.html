@@ -1,0 +1,21 @@
+<app-navbar></app-navbar>
+<div *ngIf="report">
+    <h2>📝 Report Details</h2>
+    <p><strong>Student:</strong> {{ report.student_id.firstName }} {{ report.student_id.lastName }}</p>
+    <p><strong>Faculty:</strong> {{ report.faculty_id.firstName }} {{ report.faculty_id.lastName }}</p>
+    <p><strong>Subject:</strong> {{ report.subject }}</p>
+    <p><strong>Discipline:</strong> {{ report.discipline }}</p>
+    <p><strong>Regularity:</strong> {{ report.regularity }}</p>
+    <p><strong>Communication:</strong> {{ report.communication }}</p>
+    <p><strong>Test:</strong> {{ report.test }}</p>
+    <p><strong>Total:</strong> {{ report.total }}</p>
+    <p><strong>Percentage:</strong> {{ report.per }}%</p>
+    <p><strong>Status:</strong> {{ report.sstatus }}</p>
+  
+    <button routerLink="/reportlist">🔙 Back to List</button>
+  </div>
+  
+  <div *ngIf="!report">
+    <p>Loading report...</p>
+  </div>
+  

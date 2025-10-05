@@ -1,0 +1,66 @@
+<app-navbar></app-navbar>
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+  <div>
+    <label>First Name</label>
+    <input formControlName="firstName" type="text" />
+  </div>
+
+  <div>
+    <label>Last Name</label>
+    <input formControlName="lastName" type="text" />
+  </div>
+
+  <div>
+    <label>Email</label>
+    <input formControlName="email" type="email" />
+  </div>
+
+  <div>
+    <label>Gender</label>
+    <select formControlName="gender">
+      <option value="">Select</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Batch</label>
+    <select formControlName="batch">
+      <option value="one to one">One to One</option>
+      <option value="club">Club</option>
+      <option value="general 25">General 25</option>
+      <option value="general 35">General 35</option>
+      <option value="general 75">General 75</option>
+      <option value="general 125">General 125</option>
+      <option value="complement">Complement</option>
+    </select>
+  </div>
+
+  <div>
+    <label>College Name</label>
+    <input formControlName="collegeName" type="text" />
+  </div>
+
+  <div>
+    <label>Contact No</label>
+    <input formControlName="contactNo" type="text" />
+  </div>
+
+  <div>
+    <label>Branch</label>
+    <select formControlName="branch">
+      <option value="ahmedabad">Ahmedabad</option>
+      <option value="himmatnagar">Himmatnagar</option>
+      <option value="gandhinagar">Gandhinagar</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Profile Picture</label>
+    <input type="file" (change)="onFileChange($event)" />
+  </div>
+
+  <button type="submit" >Submit</button>
+</form>
